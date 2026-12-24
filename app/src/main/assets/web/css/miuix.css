@@ -240,8 +240,8 @@ body, button, input, textarea, select { font-family: var(--font); }
   letter-spacing: .2px;
   color: var(--fg-muted);
 }
-.set-group-title { padding: 16px 26px 8px; }
-html[data-nav="glass"] .set-group-title { padding: 16px 30px 8px; }
+.set-group-title { padding: 16px 28px 8px; }
+html[data-nav="glass"] .set-group-title { padding: 16px 28px 8px; }
 
 /* 页头大标题：MIUIX 的字重比 GitHub 那套重一档 */
 .detail-title,
@@ -354,11 +354,11 @@ html[data-nav="classic"] .card.flat {
 .set-note {
   background: transparent;
   border: 0;
-  padding: 8px 26px 14px;
+  padding: 8px 28px 14px;
   font-size: calc(12.5px * var(--ui-scale, 1));
   line-height: 1.5;
 }
-html[data-nav="glass"] .set-note { padding: 8px 30px 14px; }
+html[data-nav="glass"] .set-note { padding: 8px 28px 14px; }
 
 /* ============================================================
    5. 控件
@@ -557,6 +557,16 @@ html[data-nav="glass"] .toast { border-radius: 999px; }
 
 /* 深色下代码高亮底色跟着走（hljs 主题是浅色那份时由 JS 换表，这里兜底） */
 html[data-theme="dark"] .md pre { background: var(--code-bg); }
+
+
+/* ---------- 玻璃模式的画布：去掉色晕与斜纹，回到 HyperOS 的纯色底 ---------- */
+html[data-nav="glass"] #view {
+  background-image: linear-gradient(180deg, var(--canvas), var(--canvas));
+  background-attachment: scroll;
+}
+html[data-nav="glass"][data-theme="dark"] #view {
+  background-image: linear-gradient(180deg, var(--canvas), var(--canvas));
+}
 
 /* ============================================================
    10. 全局动效：跟手、回弹统一一条曲线
