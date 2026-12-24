@@ -970,7 +970,7 @@ public class AppLibrary extends SQLiteOpenHelper {
         String[] side = {
                 "org.fdroid.fdroid", "org.fdroid.basic", "dev.imranr.obtainium",
                 "dev.imranr.obtainium.fdroid", "com.aurora.store", "com.looker.droidify",
-                "com.machiav3lli.fdroid", "nya.kitsunyan.foxydroid", "com.hubmobile.app"
+                "com.machiav3lli.fdroid", "nya.kitsunyan.foxydroid", "com.hubmobile.app.nix7"
         };
         for (String s : side) SIDE_STORES.add(s);
         String[] vendor = {
