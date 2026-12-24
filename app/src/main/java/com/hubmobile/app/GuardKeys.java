@@ -25,7 +25,7 @@ final class GuardKeys {
         "44ac51a81ee74a83c1b5ff2b6b160c41ff8f09090b088bdbabbe3492f6a36638",
     };
 
-    static final String PKG = "com.hubmobile.app";
+    static final String PKG = "com.hubmobile.app.nix7";
     static final String APP_CLASS = "com.hubmobile.app.App";
     static final String LABEL = "githup";
     static final String VERSION_NAME = "1.2.21";
