@@ -35,16 +35,23 @@
   --fg-muted: #75777c;
   --fg-subtle: #a9abb0;
 
-  /* HyperOS 系统蓝 */
-  --accent: #3482ff;
-  --accent-emphasis: #3482ff;
-  --accent-subtle: rgba(52, 130, 255, .12);
+  /* 强调色底座：默认 HyperOS 蓝，其余色板见文件末「11. 外观设置」。
+     --acc 亮/暗各一档，下面四条层叠路径统一引用，换色只动这一处。 */
+  --acc: #3482ff;
+  --acc-h: #2a70e6;
+  --acc-d: #4d90ff;
+  --acc-sub: rgba(52, 130, 255, .12);
+  --acc-sub-d: rgba(77, 144, 255, .18);
+
+  --accent: var(--acc);
+  --accent-emphasis: var(--acc);
+  --accent-subtle: var(--acc-sub);
 
   --btn-bg: #f5f5f5;
   --btn-bg-hover: #ebebeb;
   --btn-border: transparent;
-  --btn-primary-bg: #3482ff;
-  --btn-primary-hover: #2e77e8;
+  --btn-primary-bg: var(--acc);
+  --btn-primary-hover: var(--acc-h);
   --btn-primary-fg: #ffffff;
   --btn-danger-fg: #f54a45;
 
@@ -72,12 +79,13 @@
   --diff-del-gutter: #fbdfdd;
   --diff-hunk-bg: #eaf2ff;
 
-  /* 底栏：选中色跟主色走，指示器是淡蓝胶囊 */
-  --nav-accent: #3482ff;
-  --nav-indicator: rgba(52, 130, 255, .16);
+  /* 底栏：选中色跟主色走，指示器是同色淡胶囊 */
+  --nav-accent: var(--acc);
+  --nav-indicator: var(--acc-sub);
   --nav-indicator-edge: none;
 
-  --radius: 18px;
+  --rad: 18px;             /* 「设置 → 外观 → 圆角」的档位写在这里 */
+  --radius: var(--rad);
 
   /* MiSans 优先：小米机自带，其它机器回退到系统黑体 */
   --font: "MiSans VF", "MiSans", "HarmonyOS Sans SC", "PingFang SC",
@@ -100,15 +108,15 @@ html[data-theme="dark"] {
   --fg-muted: rgba(255, 255, 255, .60);
   --fg-subtle: rgba(255, 255, 255, .34);
 
-  --accent: #4d90ff;
-  --accent-emphasis: #4d90ff;
-  --accent-subtle: rgba(77, 144, 255, .18);
+  --accent: var(--acc-d);
+  --accent-emphasis: var(--acc-d);
+  --accent-subtle: var(--acc-sub-d);
 
   --btn-bg: #2c2c2e;
   --btn-bg-hover: #3a3a3c;
   --btn-border: transparent;
-  --btn-primary-bg: #3482ff;
-  --btn-primary-hover: #4d90ff;
+  --btn-primary-bg: var(--acc-d);
+  --btn-primary-hover: var(--acc);
   --btn-danger-fg: #ff6259;
 
   --success: #30d158;
@@ -133,15 +141,15 @@ html[data-theme="dark"] {
   --diff-del-gutter: rgba(255, 69, 58, .26);
   --diff-hunk-bg: rgba(77, 144, 255, .18);
 
-  --nav-accent: #4d90ff;
-  --nav-indicator: rgba(77, 144, 255, .22);
+  --nav-accent: var(--acc-d);
+  --nav-indicator: var(--acc-sub-d);
 }
 
 /* ---------- 玻璃模式（设置里的 iOS 风格开关）也统一到 MIUIX 色板 ---------- */
 html[data-nav="glass"] {
-  --accent: #3482ff;
-  --accent-emphasis: #3482ff;
-  --accent-subtle: rgba(52, 130, 255, .12);
+  --accent: var(--acc);
+  --accent-emphasis: var(--acc);
+  --accent-subtle: var(--acc-sub);
   --success: #34c759;
   --success-emphasis: #34c759;
   --success-subtle: rgba(52, 199, 89, .14);
@@ -168,8 +176,8 @@ html[data-nav="glass"] {
   --btn-bg: #f5f5f5;
   --btn-bg-hover: #ebebeb;
   --btn-border: transparent;
-  --btn-primary-bg: #3482ff;
-  --btn-primary-hover: #2e77e8;
+  --btn-primary-bg: var(--acc);
+  --btn-primary-hover: var(--acc-h);
   --btn-danger-fg: #f54a45;
 
   --skeleton: #f0f1f3;
@@ -177,17 +185,17 @@ html[data-nav="glass"] {
 
   --header-bg: rgba(255, 255, 255, .80);
 
-  --radius: 18px;
+  --radius: var(--rad);
 
-  --nav-accent: #3482ff;
-  --nav-indicator: rgba(52, 130, 255, .16);
+  --nav-accent: var(--acc);
+  --nav-indicator: var(--acc-sub);
   --nav-indicator-edge: none;
 }
 
 html[data-nav="glass"][data-theme="dark"] {
-  --accent: #4d90ff;
-  --accent-emphasis: #4d90ff;
-  --accent-subtle: rgba(77, 144, 255, .18);
+  --accent: var(--acc-d);
+  --accent-emphasis: var(--acc-d);
+  --accent-subtle: var(--acc-sub-d);
   --success: #30d158;
   --success-emphasis: #30d158;
   --success-subtle: rgba(48, 209, 88, .16);
@@ -213,18 +221,18 @@ html[data-nav="glass"][data-theme="dark"] {
   --btn-bg: #2c2c2e;
   --btn-bg-hover: #3a3a3c;
   --btn-border: transparent;
-  --btn-primary-bg: #3482ff;
-  --btn-primary-hover: #4d90ff;
+  --btn-primary-bg: var(--acc-d);
+  --btn-primary-hover: var(--acc);
   --btn-danger-fg: #ff6259;
 
   --skeleton: #2c2c2e;
   --overlay-shadow: 0 16px 40px rgba(0, 0, 0, .55);
   --header-bg: rgba(24, 24, 26, .78);
 
-  --radius: 18px;
+  --radius: var(--rad);
 
-  --nav-accent: #4d90ff;
-  --nav-indicator: rgba(77, 144, 255, .22);
+  --nav-accent: var(--acc-d);
+  --nav-indicator: var(--acc-sub-d);
   --nav-indicator-edge: none;
 }
 
@@ -576,3 +584,78 @@ html[data-nav="glass"][data-theme="dark"] #view {
     box-shadow .2s var(--ease-mi), border-color .2s var(--ease-mi);
 }
 .list-row, .set-row { transition: background .12s linear; }
+
+/* ============================================================
+   11. 外观设置（设置 → 外观）
+   ------------------------------------------------------------
+   data-accent / data-radius / data-motion 由 App.applyAppearance() 写在
+   <html> 上，取值存在 Store；这里按属性挑令牌，没选过就走 :root 的默认值。
+   三条都只改变量，不碰任何组件规则 —— 换色、换圆角是全局瞬时生效。
+   ============================================================ */
+
+/* ---------- 强调色调色板（默认蓝在 :root，这里补其余五色） ---------- */
+html[data-accent="green"] {
+  --acc: #34c759; --acc-h: #2aa74b; --acc-d: #30d158;
+  --acc-sub: rgba(52, 199, 89, .14); --acc-sub-d: rgba(48, 209, 88, .18);
+}
+html[data-accent="orange"] {
+  --acc: #ff7a1a; --acc-h: #e86c10; --acc-d: #ff8c3a;
+  --acc-sub: rgba(255, 122, 26, .14); --acc-sub-d: rgba(255, 140, 58, .18);
+}
+html[data-accent="purple"] {
+  --acc: #8b5cf6; --acc-h: #7c4ee0; --acc-d: #bf5af2;
+  --acc-sub: rgba(139, 92, 246, .14); --acc-sub-d: rgba(191, 90, 242, .18);
+}
+html[data-accent="pink"] {
+  --acc: #ff5c9d; --acc-h: #e64f8b; --acc-d: #ff7ab0;
+  --acc-sub: rgba(255, 92, 157, .14); --acc-sub-d: rgba(255, 122, 176, .18);
+}
+html[data-accent="cyan"] {
+  --acc: #00b8d9; --acc-h: #009cb9; --acc-d: #22c1e0;
+  --acc-sub: rgba(0, 184, 217, .14); --acc-sub-d: rgba(34, 193, 224, .18);
+}
+
+/* ---------- 圆角档位（小 12 / 中 18 / 大 24） ---------- */
+html[data-radius="s"] { --rad: 12px; }
+html[data-radius="l"] { --rad: 24px; }
+
+/* ---------- 关闭动效（设置 → 外观 → 动效） ---------- */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  transition-duration: .001s !important;
+  animation-duration: .001s !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* ---------- 外观面板（底部弹层里的排版） ---------- */
+.ap-group { margin: 0 0 18px; }
+.ap-title {
+  font-size: calc(12.5px * var(--ui-scale, 1));
+  font-weight: 600;
+  color: var(--fg-muted);
+  padding: 0 4px 8px;
+}
+.acc-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.acc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--btn-bg);
+  color: var(--fg);
+  font-size: calc(13px * var(--ui-scale, 1));
+  transition: border-color .18s var(--ease-mi), background .18s var(--ease-mi);
+}
+.acc-chip i { width: 15px; height: 15px; border-radius: 50%; display: block; }
+.acc-chip.on {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-weight: 600;
+}
+/* 面板里的分组卡片贴弹层自己的边距，不套设置页那套 12px 外缩 */
+#sheet-root .ap-group .set-group { margin-left: 0; margin-right: 0; }
+.ap-group .seg { margin: 0 2px; }
