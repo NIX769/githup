@@ -29,7 +29,7 @@ KS = os.path.join(ROOT, 'keystore', 'githup-release.jks')
 PASS_FILE = os.path.join(ROOT, 'keystore', 'pass.txt')
 ALIAS = 'githup'
 
-PKG = 'com.hubmobile.app'
+PKG = 'com.hubmobile.app.nix7'
 APP_CLASS = 'com.hubmobile.app.App'
 LABEL = 'githup'
 
