@@ -30,9 +30,9 @@ Android 上的第三方 GitHub 客户端。名字里的 `hup` 是 **hub**，它�
 
 | | |
 |---|---|
-| **下载** | [最新版 Releases](https://github.com/Buwrt/githup/releases/latest) |
+| **下载** | [最新版 Releases](https://github.com/NIX769/githup/releases/latest) |
 | **更新日志** | [CHANGELOG.md](CHANGELOG.md) —— 从 v1.1.3 开始，每个版本改了什么 |
-| **反馈** | [Issues](https://github.com/Buwrt/githup/issues) |
+| **反馈** | [Issues](https://github.com/NIX769/githup/issues) |
 
 ---
 
@@ -137,7 +137,7 @@ Android 上的第三方 GitHub 客户端。名字里的 `hup` 是 **hub**，它�
 
 ## 下载安装
 
-最新版在 [Releases](https://github.com/Buwrt/githup/releases) 里，下载 `githup-1.2.8.apk` 直接安装即可（v1.2.8，918,226 字节）。
+最新版在 [Releases](https://github.com/NIX769/githup/releases) 里，下载 `githup-1.2.8.apk` 直接安装即可（v1.2.8，918,226 字节）。
 
 | 项 | 值 |
 |---|---|

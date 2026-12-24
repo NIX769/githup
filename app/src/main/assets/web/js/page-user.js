@@ -2087,19 +2087,8 @@ var ed = UI.$('#edit', host);
 
   /** 这些是作者自己的信息，改这一处就行 */
   var ME = {
-    qq: '806894257',
-    /* 加群链接用官方的 qm.qq.com 分享链接，不要用 mqqapi:// 那套老 scheme：
-     * 1) mqqapi:// 是自定义 scheme，openExternal 里那条 CATEGORY_BROWSABLE
-     *    会把能接它的 App 全过滤掉，结果就是 startActivity 抛
-     *    ActivityNotFoundException，前端只看到「无法打开链接」；
-     * 2) 新版 QQ 也不再认 show_pslcard 这个老接口。
-     * 用 https 链接无论装没装 QQ 都有人接：装了会跳 QQ 加群页，没装会
-     * 打开 qm.qq.com 的网页版引导页。
-     */
-    qqUrl: 'https://qm.qq.com/q/pFkpHXKCCk',
-    repo: 'https://github.com/Buwrt/githup',
-    issues: 'https://github.com/Buwrt/githup/issues',
-    tips: 'https://github.com/Buwrt/githup/blob/main/TIPS.md'
+    repo: 'https://github.com/NIX769/githup',
+    issues: 'https://github.com/NIX769/githup/issues'
   };
 
   /** 打开外链：优先交给原生（用浏览器打开），没有原生桥就新窗口 */
@@ -2114,7 +2103,7 @@ var ed = UI.$('#edit', host);
     window.open(url, '_blank');
   }
 
-  /** 复制文本（QQ 群号这类） */
+  /** 复制文本（链接、指纹这类） */
   function copyText(t) { if (window.UI && UI.copy) UI.copy(t); }
 
   /**
@@ -2125,7 +2114,6 @@ var ed = UI.$('#edit', host);
    * 现在版本号统一由 appVer() 取，不依赖任何外部局部变量。
    */
   function about() {
-    var appUrl = 'githup://' + ME.qq + '/v' + appVer();
     var row = function (id, icon, k, v) {
       return '<button class="set-row" data-ab="' + id + '"><span class="ico">' + window.icon(icon, 16) + '</span>' +
         '<span class="k">' + k + '</span>' +
@@ -2190,9 +2178,7 @@ var ed = UI.$('#edit', host);
 
         '<div class="section"></div>' +
         '<div class="set-group">' +
-        row('repo', 'repo', window.I18n.t("开源地址"), 'Buwrt/githup') +
-        row('qq', 'comment-discussion', window.I18n.t("QQ 群"), ME.qq) +
-        row('tips', 'heart', window.I18n.t('赞赏支持'), window.I18n.t("微信 / 支付宝")) +
+        row('repo', 'repo', window.I18n.t("开源地址"), 'NIX769/githup') +
         row('issues', 'bug', window.I18n.t("反馈问题"), '') +
         '</div>' +
 
@@ -2248,70 +2234,6 @@ var ed = UI.$('#edit', host);
 
             if (k === 'repo') return openLink(ME.repo);
             if (k === 'issues') return openLink(ME.issues);
-
-            // 赞赏：直接把收款码显示出来，用户拿另一个手机扫或者长按保存。
-            // 用的是与你手里那张一模一样的原图（984×1398），存在 App 内部资源里
-            // （web/img/tips.png），不联网、不上传任何东西。不裁剪、不压缩，保证能扫。
-            if (k === 'tips') {
-              UI.sheet({
-                title: window.I18n.t('赞赏支持'),
-                body:
-                  '<div class="center" style="padding:2px 0 6px">' +
-                  '<img id="tip-qr" src="img/tips.png" alt="' + window.I18n.t("赞赏码") + '" ' +
-                  'style="width:100%;max-width:340px;display:block;margin:0 auto">' +
-                  '</div>' +
-                  '<div class="muted tiny" style="margin-top:12px;line-height:1.7;text-align:center">' +
-                  window.I18n.t("如果这个软件帮到了你，可以请我喝杯咖啡。<br>完全自愿，不给也一样能正常使用全部功能。<br>") +
-                  '<span style="opacity:.75">长按图片可保存原图到相册</span>' +
-                  '</div>',
-                foot: '<button class="btn primary" data-close="1">好的</button>',
-                onMount: function () {
-                  /* 长按赞赏码 → 保存到相册。
-                   * 直接交给原生 saveImage（见 ui.js 里那段说明）。
-                   * tips.png 是本地 assets 资源，saveImage 内部会识别并直接读 assets。 */
-                  var qr = document.getElementById('tip-qr');
-                  if (qr && window.UI && typeof window.UI.bindLongPress === 'function') {
-                    window.UI.bindLongPress(qr, function () {
-                      /* 直接交给原生：见 ui.js 里那段说明（回退时没退干净，已清理） */
-                      if (window.Native && typeof window.Native.saveImage === 'function') {
-                        window.Native.saveImage(qr.src);
-                      } else if (window.NativeBridge && typeof window.NativeBridge.saveImage === 'function') {
-                        window.NativeBridge.saveImage(qr.src);
-                      }
-                    });
-                  }
-                }
-              });
-              return;
-            }
-
-            // QQ 群：给一键加群、复制群号两条路。手机装了 QQ 会直接跳过去，
-            // 没装就退化成复制群号，总之不能点了没反应。
-            if (k === 'qq') {
-              UI.sheet({
-                title: window.I18n.t("加入 QQ 群"),
-                body: '<div class="center" style="padding:6px 0 2px">' +
-                  '<div style="font-size:22px;font-weight:600;letter-spacing:1px">' + ME.qq + '</div>' +
-                  '<div class="muted tiny" style="margin-top:6px">交流使用问题、反馈 Bug、获取更新</div>' +
-                  '</div>' +
-                  '<div class="muted tiny" style="margin-top:12px;line-height:1.7">' +
-                  window.I18n.t("点「一键加群」会尝试唤起 QQ；如果手机没装 QQ，选「复制群号」再手动搜索即可。") +
-                  '</div>',
-                foot: '<button class="btn" data-qq-copy="1">复制群号</button>' +
-                  '<button class="btn primary" data-qq-open="1">一键加群</button>',
-                onMount: function () {
-                  UI.$('[data-qq-copy]').onclick = function () {
-                    copyText(ME.qq);
-                    UI.closeSheet();
-                  };
-                  UI.$('[data-qq-open]').onclick = function () {
-                    openLink(ME.qqUrl);
-                    UI.closeSheet();
-                  };
-                }
-              });
-              return;
-            }
 
             if (k === 'update') {
               UI.closeSheet();
