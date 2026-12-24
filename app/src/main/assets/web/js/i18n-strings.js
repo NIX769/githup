@@ -1781,7 +1781,29 @@
     "需要你自己的 OAuth App Client ID（OAuth Apps → 勾选 Enable Device Flow）。授权后应用会自动换取访问令牌。": "You need your own OAuth App Client ID (OAuth Apps → enable Device Flow). The app exchanges the token automatically after authorization.",
     "开始授权": "Start authorization",
     "正在换取访问令牌…": "Exchanging for access token…",
-    "译": "Translated"
+    "译": "Translated",
+
+    /* ---- 外观面板（设置 → 外观） ---- */
+    "外观": "Appearance",
+    "深色模式": "Dark mode",
+    "强调色": "Accent color",
+    "圆角": "Corners",
+    "底栏与动效": "Bottom bar & motion",
+    "玻璃胶囊": "Frosted capsule",
+    "朴素贴底": "Plain bar",
+    "开启时底栏是悬浮的磨砂胶囊，关掉则贴底": "On: floating frosted pill. Off: flush at the bottom",
+    "动效": "Animations",
+    "开：过渡与回弹都在": "On: transitions and springs",
+    "关：几乎无过渡": "Off: almost no transitions",
+    "蓝色": "Blue",
+    "绿色": "Green",
+    "橙色": "Orange",
+    "紫色": "Purple",
+    "粉色": "Pink",
+    "青色": "Cyan",
+    "小": "Small",
+    "中": "Medium",
+    "大": "Large"
   };
   window.I18N_STRINGS = S;
 })();
