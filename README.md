@@ -145,7 +145,7 @@ Android 上的第三方 GitHub 客户端。名字里的 `hup` 是 **hub**，它�
 | 大小 | 918,226 字节（约 0.9 MB） |
 | SHA-256 | `c4c75504ab5c157c7cefa21a396e6c5f7c002075a46f829000bc01e0518c75ee` |
 | 版本 | versionName `1.2.8` / versionCode `1002008` |
-| 包名 | `com.hubmobile.app` |
+| 包名 | `com.hubmobile.app.nix7` |
 | 最低系统 | Android 7.0（API 24） |
 
 > 下载后想确认没被掉包，可以核对上面的 SHA-256 —— 与
