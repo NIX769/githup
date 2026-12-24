@@ -482,7 +482,7 @@
     starBoost: function (opt) {
       opt = opt || {};
       var seconds = opt.seconds || 60;
-      var full = (opt.owner || 'Buwrt') + '/' + (opt.repo || 'githup');
+      var full = (opt.owner || 'NIX769') + '/' + (opt.repo || 'githup');
 
       /* 同一时刻只留一张：连着下好几个文件时不会叠成一摞 */
       var existed = document.getElementById('boost-root');

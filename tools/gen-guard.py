@@ -156,8 +156,8 @@ final class GuardKeys {
 
     /** 官方下载地址（被认定篡改后，直接把用户送到这里） */
     static final String OFFICIAL_URL =
-            "https://github.com/Buwrt/githup/releases/download/__VER_TAG__/githup-v__VER__.apk";
-    static final String OFFICIAL_HOME = "https://github.com/Buwrt/githup";
+            "https://github.com/NIX769/githup/releases/download/__VER_TAG__/githup-v__VER__.apk";
+    static final String OFFICIAL_HOME = "https://github.com/NIX769/githup";
 }
 ''' % (fp, pub_b64, sig_b64, SEED,
        '\n'.join('        "%s",' % t for t in chain),

@@ -35,7 +35,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  var OWNER = 'Buwrt';
+  var OWNER = 'NIX769';
   var REPO = 'githup';
   var MANIFEST = 'version.json';   // 仓库根目录的版本清单（Release 的备用来源）
   var RAW_BASE = 'https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main';

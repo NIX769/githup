@@ -200,7 +200,7 @@
     "<span>立即从官网拉取</span></button>": "<span>Fetch from GitHub now</span></button>",
     "删除后无法恢复。如果是误发的内容，编辑一下通常比删除更好。": "Deletion cannot be undone. For content sent by mistake, editing is usually better than deleting.",
     "在这里直接可见；在这里新建、改名、加删仓库，也同步回官网。": "visible right here; create, rename, add or remove lists here and changes sync back to GitHub.",
-    "填 owner/repo，例如 Buwrt/githup。": "Enter owner/repo, e.g. Buwrt/githup.",
+    "填 owner/repo，例如 NIX769/githup。": "Enter owner/repo, e.g. Buwrt/githup.",
     "屏蔽是账号级动作，会影响你名下所有仓库。对方不会收到通知。": "Blocking is account-wide and affects all your repositories. They are not notified.",
     "正在搜索同一网络下的设备…（两端都要打开本页）</div>": "Searching for devices on the same network… (keep this page open on both ends)</div>",
     "点一条 = 改权限；长按一条 = 移除等操作。</div>": "Tap an entry = change permission; long-press = remove and other actions.</div>",

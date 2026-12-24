@@ -308,7 +308,7 @@ final class DownloadChannels {
      * 未登录也算「没点过」：查不了就默认没有，这是刻意的选择 ——
      * 否则「退出登录」就成了绕过限速的口子，这个功能立刻失去意义。
      */
-    static final String STAR_OWNER = "Buwrt";
+    static final String STAR_OWNER = "NIX769";
     static final String STAR_REPO = "githup";
 
     /**

@@ -19,7 +19,7 @@ jobs:
       contents: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      OWNER: Buwrt
+      OWNER: NIX769
       REPO: githup
       BRANCH: main
     steps:

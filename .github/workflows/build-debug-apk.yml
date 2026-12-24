@@ -13,8 +13,8 @@ jobs:
       contents: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      OWNER: Buwrt
-      REPO: 1
+      OWNER: NIX769
+      REPO: githup
       BRANCH: main
     steps:
       - name: Checkout

@@ -809,7 +809,7 @@
 
   function askRepo(pkg, name) {
     UI.prompt(window.I18n.t("这个应用来自哪个仓库？"), {
-      desc: window.I18n.t("填 owner/repo，例如 Buwrt/githup。"),
+      desc: window.I18n.t("填 owner/repo，例如 NIX769/githup。"),
       placeholder: 'owner/repo',
       ok: window.I18n.t('下一步')
     }).then(function (v) {
