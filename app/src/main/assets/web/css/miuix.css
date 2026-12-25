@@ -659,3 +659,106 @@ html[data-motion="off"] *::after {
 /* 面板里的分组卡片贴弹层自己的边距，不套设置页那套 12px 外缩 */
 #sheet-root .ap-group .set-group { margin-left: 0; margin-right: 0; }
 .ap-group .seg { margin: 0 2px; }
+
+/* ============================================================
+   12. MIUIX 打磨（纯视觉层，不改结构、不改交互）
+   ------------------------------------------------------------
+   这一节只做「更像 HyperOS 一点」的微调：图标底、渐变主按钮、
+   弹性缓动、弹层把手、按压反馈、滚动条。全部是覆盖规则，
+   删掉本节不会影响功能。
+   ============================================================ */
+
+/* ---------- 设置行图标：主色淡底圆角方块（HyperOS 标志性做法） ---------- */
+.set-row .ico {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  align-items: center;
+  justify-content: center;
+}
+.set-row.danger .ico { background: var(--danger-subtle); color: var(--danger); }
+/* 行尾箭头压淡，别跟正文抢注意力 */
+.set-row > svg { flex: none; color: var(--fg-subtle); opacity: .55; }
+
+/* ---------- 主按钮 / FAB：主色渐变 + 同色投影 ---------- */
+.btn.primary {
+  background: linear-gradient(180deg, var(--acc) 0%, var(--acc-h) 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--acc-sub), 0 1px 2px rgba(0, 0, 0, .08);
+}
+.btn.primary:active { background: var(--acc-h); transform: scale(.97); }
+.fab {
+  background: linear-gradient(180deg, var(--acc) 0%, var(--acc-h) 100%);
+  box-shadow: 0 10px 22px var(--acc-sub), 0 2px 6px rgba(0, 0, 0, .16);
+}
+
+/* ---------- 开关 / 分段控件：换 HyperOS 的弹性缓动 ---------- */
+.switch { transition: background .26s var(--ease-mi), border-color .26s var(--ease-mi); }
+.switch .knob {
+  transition: transform .32s var(--ease-mi);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+}
+.switch.on .knob { box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.seg button { transition: background .24s var(--ease-mi), color .24s var(--ease-mi), box-shadow .24s var(--ease-mi); }
+
+/* ---------- 按压反馈：设置行按下泛主色淡底 ---------- */
+.set-row:active { background: var(--accent-subtle); }
+.set-row.static:active { background: var(--bg); }
+
+/* ---------- 弹层：顶部把手 + 标题上移出呼吸位 ---------- */
+#sheet-root .sheet-head { padding-top: 22px; }
+.sheet::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(120, 120, 128, .32);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Markdown：链接与图片 ---------- */
+.md a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--acc-sub);
+  text-underline-offset: 2px;
+}
+.md a:hover { text-decoration-color: var(--accent); }
+.md img { border-radius: 12px; }
+
+/* ---------- 选中文字 ---------- */
+::selection { background: var(--accent-subtle); color: var(--fg); }
+
+/* ---------- 滚动条：细、圆角、透明轨道 ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(120, 120, 128, .30); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(120, 120, 128, .50); }
+
+/* ---------- 卡片阴影：比之前更「浮」一点 ---------- */
+.card, .set-group, .list {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 8px 24px rgba(0, 0, 0, .05);
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .set-group,
+html[data-theme="dark"] .list {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .50), 0 8px 24px rgba(0, 0, 0, .35);
+}
+html[data-nav="glass"][data-theme="dark"] .card,
+html[data-nav="glass"][data-theme="dark"] .set-group,
+html[data-nav="glass"][data-theme="dark"] .list {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 10px 28px rgba(0, 0, 0, .35);
+}
+
+/* ---------- 底栏选中项：微微上浮放大，按压再缩回去 ---------- */
+.tab.active .tab-ico { transform: translateY(-1px) scale(1.06); }
+.tab:active .tab-ico { transform: scale(.86); }
