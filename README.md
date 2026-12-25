@@ -47,7 +47,9 @@ Android 上的第三方 GitHub 客户端，约 350 KB：**WebView 跑一套纯�
 
 **本项目是 [Buwrt/githup](https://github.com/Buwrt/githup) 的二次修改版（二改）**：界面、包名与仓库标识在原项目基础上做了改动，其余功能与实现沿用原项目。原作者的贡献归原作者所有，本二改版与原作者无隶属关系；有问题请提到本仓库的 [Issues](https://github.com/NIX769/githup-miuix/issues)。
 
-- 本应用是个人学习目的的第三方客户端，与 GitHub, Inc. 没有隶属关系。所有数据通过 GitHub 官方公开 REST API 获得，Token 只保存在你自己的设备上。
+**关于你的 Token 与个人信息**：登录用的 Personal Access Token **只保存在你自己的设备上**（系统 Keystore 加密的本地存储），仅用于调用 GitHub 官方 API —— 不上传、不同步、不经过任何第三方服务器，也不写进日志或崩溃报告。本仓库没有任何统计、埋点或上报代码：**我对你的个人信息不感兴趣**，能看到它的只有 GitHub 和你自己的手机。
+
+- 本应用是个人学习目的的第三方客户端，与 GitHub, Inc. 没有隶属关系。所有数据通过 GitHub 官方公开 REST API 获得。
 - 图标：[GitHub Octicons](https://github.com/primer/octicons)（MIT）
 - 代码高亮：[highlight.js](https://github.com/highlightjs/highlight.js)（BSD-3-Clause）
 - Markdown：[marked](https://github.com/markedjs/marked)（MIT）
