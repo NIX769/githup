@@ -762,3 +762,13 @@ html[data-nav="glass"][data-theme="dark"] .list {
 /* ---------- 底栏选中项：微微上浮放大，按压再缩回去 ---------- */
 .tab.active .tab-ico { transform: translateY(-1px) scale(1.06); }
 .tab:active .tab-ico { transform: scale(.86); }
+
+/* ========== 13. 描述截断：行描述最多两行 ==========
+   搜索/列表里的仓库描述可能是一整篇文章（垃圾仓库尤其常见），
+   不截断会把列表行撑成一堵字墙。JS 侧 120 字符 + 这里两行 clamp 双保险。 */
+.row-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
