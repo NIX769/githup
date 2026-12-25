@@ -2156,7 +2156,7 @@
       /* fork 来的仓库标一下，否则跟自己建的混在一起分不清 */
       (r.fork ? ' <span class="chip" style="padding:0 6px">Fork</span>' : '') +
       '</span>' +
-      (r.description ? '<span class="row-desc">' + U.esc(r.description) + '</span>' : '') +
+      (r.description ? '<span class="row-desc">' + U.esc(String(r.description).slice(0, 120)) + '</span>' : '') +
       '<span class="row-meta">' +
       (r.language ? '<span><i style="width:8px;height:8px;border-radius:50%;background:' + U.langColor(r.language) + ';display:inline-block"></i>' + U.esc(r.language) + '</span>' : '') +
       '<span>' + window.icon('star', 12) + U.num(r.stargazers_count) + '</span>' +
@@ -2350,7 +2350,7 @@
             return '<button class="list-row" data-go="/' + U.esc(r.full_name) + '">' +
               '<span class="mono muted" style="width:22px;flex:none">' + (i + 1) + '</span>' +
               '<span class="row-main"><span class="row-title">' + U.esc(r.full_name) + '</span>' +
-              (r.description ? '<span class="row-desc">' + U.esc(r.description) + '</span>' : '') +
+              (r.description ? '<span class="row-desc">' + U.esc(String(r.description).slice(0, 120)) + '</span>' : '') +
               '<span class="row-meta">' +
               (r.language ? '<span><i style="width:8px;height:8px;border-radius:50%;background:' + U.langColor(r.language) + ';display:inline-block"></i>' + U.esc(r.language) + '</span>' : '') +
               '<span>' + window.icon('star', 12) + U.num(r.stargazers_count) + '</span>' +
