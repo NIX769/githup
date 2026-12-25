@@ -20,7 +20,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       OWNER: NIX769
-      REPO: githup
+      REPO: githup-miuix
       BRANCH: main
     steps:
       - name: Checkout
