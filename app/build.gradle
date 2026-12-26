@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 /*
@@ -28,13 +29,12 @@ ext.LOCK_CODE = lockProps['versionCode'] ?: ''
 
 android {
     namespace 'com.hubmobile.app'
-    compileSdk 34
-    buildToolsVersion '34.0.0'
+    compileSdk 37
 
     defaultConfig {
         applicationId 'com.hubmobile.app.nix7'
         minSdk 24
-        targetSdk 34
+        targetSdk 35
         versionCode 1002021
         versionName '1.2.21'
     }
@@ -97,9 +97,6 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    packagingOptions {
-        exclude 'META-INF/*.kotlin_module'
-    }
 
     lint {
         abortOnError false
@@ -109,11 +106,22 @@ android {
     // 签名校验要读 BuildConfig.DEBUG_BUILD 来决定放不放行
     buildFeatures {
         buildConfig true
+        compose true
     }
 }
 
-// 无第三方依赖：仅使用 Android 框架 API
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+// 原生层仍是零第三方依赖；界面层换 Compose + miuix 组件库
 dependencies {
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'top.yukonga.miuix.kmp:miuix-ui:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-preference:0.9.5-rc06'
+    implementation 'top.yukonga.miuix.kmp:miuix-icons-symbol:0.9.5-rc06'
 }
 
 // ---- 版本锁定校验：与 version.lock 对不上就别想构建 ----
