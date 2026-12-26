@@ -75,3 +75,9 @@
 # 反编译时行号会帮忙定位代码结构，去掉它能让逆向更费劲。
 -renamesourcefileattribute SourceFile
 -keepattributes SourceFile,LineNumberTable
+
+# ---- Compose + miuix（界面层） ----
+-dontwarn org.jetbrains.kotlin.**
+-keep class kotlin.Metadata { *; }
+# miuix 组件库与 Compose 的反射入口
+-keep class top.yukonga.miuix.kmp.** { *; }
