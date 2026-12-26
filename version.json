@@ -2,10 +2,10 @@
   "version": "1.2.21",
   "apk": "https://github.com/NIX769/githup-miuix/releases/download/v1.2.21/githup-v1.2.21.apk",
   "name": "githup v1.2.21 · MIUIX 界面版",
-  "published": "2026-12-25",
-  "size": 931992,
-  "sha256": "b569f001f94a93f665e96bd59959c8d347aa43f49fddf418ccc4505651d8e198",
+  "published": "2026-12-26",
+  "size": 932188,
+  "sha256": "b97f7e1ea9200a7415c76c5a926e5a3deb97fb47ad702a8f80685382ac08ca1c",
   "src_sha256": "fb9a1267f4967992b66d16f9ad412278aa788145b39332755a8b8fe95ab414e4",
-  "notes": "MIUIX 界面版（包名 com.hubmobile.app.nix7）：界面美化一轮（设置行主色图标底、渐变主按钮、弹性缓动、弹层把手、按压反馈），并保留「设置 → 外观」面板与 HyperOS 主题层。功能与 v1.2.21 一致，与原包可共存。",
+  "notes": "MIUIX 界面版（包名 com.hubmobile.app.nix7）：网页层 HyperOS 主题 + 设置 → 外观面板 + 搜索描述截断修复。功能与 v1.2.21 一致，与官方版可共存。",
   "_说明": "更新检测的数据来源。App 会先查仓库的 Release，没有 Release 或取不到 APK 附件时读这个文件。apk 字段写 Release 附件直链（安装包不提交进仓库）。发新版本时改 version / apk / notes / size / sha256 / src_sha256 即可 —— 每次都必须是新包自己的值。历史上这里漏改过（版本号没变、值却是上一个包的），用户点「检查更新」会看到「你已是最新版本」，所以 size / sha256 一经改动就必须跟着重新对一遍。"
 }
