@@ -81,3 +81,10 @@
 -keep class kotlin.Metadata { *; }
 # miuix 组件库与 Compose 的反射入口
 -keep class top.yukonga.miuix.kmp.** { *; }
+
+# ---- Compose 运行时（R8 裁掉协程 Main dispatcher 会在 setContent 处 NPE 闪退）----
+-keep class kotlinx.coroutines.** { *; }
+-keep class kotlinx.coroutines.android.** { *; }
+-keep class androidx.compose.runtime.** { *; }
+-keep class kotlin.** { *; }
+-dontwarn kotlinx.coroutines.**
