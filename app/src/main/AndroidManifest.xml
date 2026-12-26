@@ -82,10 +82,6 @@
               （CSS 里的 vvh）自己扣键盘高度，页面本身不 resize，
               改 adjustResize 会双重扣减。
             -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <!--
               接收外部分享 / 打开的 GitHub 链接。
               从浏览器、微信、其他 App 点「分享」或「打开方式」时，
@@ -127,6 +123,17 @@
                 <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Compose 主界面（miuix 组件库）：搜索 / 外观 / 网页版入口 -->
+        <activity
+            android:name=".ComposeMainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
