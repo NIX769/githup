@@ -75,12 +75,12 @@ private val ACCENTS = listOf(
 class ComposeMainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { App() }
+        setContent { MiuixApp() }
     }
 }
 
 @Composable
-fun App() {
+fun MiuixApp() {
     val ctx = LocalContext.current
     val sp = remember { ctx.getSharedPreferences("miuix_cfg", Context.MODE_PRIVATE) }
     var followSystem by remember { mutableStateOf(sp.getBoolean("follow", true)) }
