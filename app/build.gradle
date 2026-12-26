@@ -64,9 +64,9 @@ android {
 
     buildTypes {
         release {
-            // 混淆 + 删无用代码 + 压缩资源：这是「防反编译」的第一道也是最有效的一道
-            minifyEnabled true
-            shrinkResources true
+            // 混淆暂关：Compose 初始化 NPE 排查中，先出干净包定位
+            minifyEnabled false
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                 'proguard-rules.pro'
             // 用专属密钥签，不再是人人可用的 debug 签名
