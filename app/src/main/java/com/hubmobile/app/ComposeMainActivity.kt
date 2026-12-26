@@ -193,12 +193,12 @@ fun SearchTab() {
                         Text(r.fullName, style = MiuixTheme.textStyles.title3)
                         if (r.desc.isNotBlank()) {
                             Text(r.desc, style = MiuixTheme.textStyles.body2,
-                                color = MiuixTheme.colorScheme.onSurfaceVariant)
+                                color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
                         }
                         Text(
                             (if (r.lang.isNotBlank()) r.lang + " · " else "") + "★ " + r.stars,
-                            style = MiuixTheme.textStyles.caption,
-                            color = MiuixTheme.colorScheme.onSurfaceVariant,
+                            style = MiuixTheme.textStyles.footnote2,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     }
                 }
