@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 /*
@@ -29,12 +28,13 @@ ext.LOCK_CODE = lockProps['versionCode'] ?: ''
 
 android {
     namespace 'com.hubmobile.app'
-    compileSdk 37
+    compileSdk 34
+    buildToolsVersion '34.0.0'
 
     defaultConfig {
         applicationId 'com.hubmobile.app.nix7'
         minSdk 24
-        targetSdk 35
+        targetSdk 34
         versionCode 1002021
         versionName '1.2.21'
     }
@@ -64,9 +64,9 @@ android {
 
     buildTypes {
         release {
-            // 混淆暂关：Compose 初始化 NPE 排查中，先出干净包定位
-            minifyEnabled false
-            shrinkResources false
+            // 混淆 + 删无用代码 + 压缩资源：这是「防反编译」的第一道也是最有效的一道
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                 'proguard-rules.pro'
             // 用专属密钥签，不再是人人可用的 debug 签名
@@ -97,6 +97,9 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    packagingOptions {
+        exclude 'META-INF/*.kotlin_module'
+    }
 
     lint {
         abortOnError false
@@ -106,22 +109,11 @@ android {
     // 签名校验要读 BuildConfig.DEBUG_BUILD 来决定放不放行
     buildFeatures {
         buildConfig true
-        compose true
     }
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-    }
-}
-
-// 原生层仍是零第三方依赖；界面层换 Compose + miuix 组件库
+// 无第三方依赖：仅使用 Android 框架 API
 dependencies {
-    implementation 'androidx.activity:activity-compose:1.10.1'
-    implementation 'top.yukonga.miuix.kmp:miuix-ui:0.9.5-rc06'
-    implementation 'top.yukonga.miuix.kmp:miuix-preference:0.9.5-rc06'
-    implementation 'top.yukonga.miuix.kmp:miuix-icons-symbol:0.9.5-rc06'
 }
 
 // ---- 版本锁定校验：与 version.lock 对不上就别想构建 ----
